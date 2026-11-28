@@ -1,6 +1,6 @@
 {
   "_note": "주제 재고 DB(축2). status=pending|published|skipped|quarantined. quarantined(💰금융·🏠부동산)는 브리핑 후보·재고 카운트·보충 트리거에서 제외(데이터는 보존). lastProposedAt=제안 쿨다운(30일). metrics=네이버 지표·별점 24h 캐시. 발행 시 publish.mjs가 status=published+slug 기록.",
-  "updatedAt": "2026-11-28T10:06:44.816Z",
+  "updatedAt": "2026-11-28T22:44:52.119Z",
   "topics": [
     {
       "id": "tl3z5n9",
@@ -15449,8 +15449,8 @@
       "tier": "evergreen",
       "series": "tax",
       "angle": "기부액 구간별 세액공제율(10만원 전액·초과분 15%·재난지역 30%)과 실제 환급 계산법 | 화제: 2026년 세액공제 한도가 500만원에서 2000만원으로 확대돼 연말정산 미리보기 공개 직후 관련 검색 급증 | 출처: 행정안전부 고향사랑기부제, 국세청 연말정산 안내",
-      "status": "pending",
-      "slug": null,
+      "status": "published",
+      "slug": "고향사랑기부금-세액공제-한도공제율10만원-기부하면-얼마-돌려받나",
       "addedAt": "2026-11-25T15:13:51.602Z",
       "lastProposedAt": null,
       "metrics": {
