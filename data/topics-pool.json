@@ -1,6 +1,6 @@
 {
   "_note": "주제 재고 DB(축2). status=pending|published|skipped|quarantined. quarantined(💰금융·🏠부동산)는 브리핑 후보·재고 카운트·보충 트리거에서 제외(데이터는 보존). lastProposedAt=제안 쿨다운(30일). metrics=네이버 지표·별점 24h 캐시. 발행 시 publish.mjs가 status=published+slug 기록.",
-  "updatedAt": "2026-11-29T11:55:03.982Z",
+  "updatedAt": "2026-11-29T22:48:40.604Z",
   "topics": [
     {
       "id": "tl3z5n9",
@@ -15810,8 +15810,8 @@
       "tier": "evergreen",
       "series": "tax",
       "angle": "8세·9세 경계 자녀를 둔 가구가 올해 받을 수 있는 공제액 실제 계산 (원래 화제어: 연말정산 자녀세액공제 나이기준) | 화제: 공제금액은 늘었는데 최소 나이가 9세로 바뀌어 8세 자녀 가구 혼란 발생 | 출처: 국세청 홈택스 연말정산 미리보기 안내",
-      "status": "pending",
-      "slug": null,
+      "status": "published",
+      "slug": "연말정산-자녀세액공제-나이-9세-상향자녀수별-금액맞벌이-몰아주기",
       "addedAt": "2026-11-28T04:09:12.779Z",
       "lastProposedAt": null,
       "metrics": {
