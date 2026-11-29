@@ -1,6 +1,6 @@
 {
   "_note": "주제 재고 DB(축2). status=pending|published|skipped|quarantined. quarantined(💰금융·🏠부동산)는 브리핑 후보·재고 카운트·보충 트리거에서 제외(데이터는 보존). lastProposedAt=제안 쿨다운(30일). metrics=네이버 지표·별점 24h 캐시. 발행 시 publish.mjs가 status=published+slug 기록.",
-  "updatedAt": "2026-11-29T07:34:58.168Z",
+  "updatedAt": "2026-11-29T11:55:03.982Z",
   "topics": [
     {
       "id": "tl3z5n9",
@@ -16114,8 +16114,8 @@
       "tier": "evergreen",
       "series": "digital",
       "angle": "의심 전화 대응 절차와 가족끼리 미리 정할 확인 문구를 구체적으로 제시 | 화제: AI 딥보이스로 가족 목소리를 복제해 납치·사고를 가장하는 수법이 늘며 예방용 가족암호 설정법이 화제가 됨 | 출처: 경찰청/금융감독원 보이스피싱 예방 가이드",
-      "status": "pending",
-      "slug": null,
+      "status": "published",
+      "slug": "AI-보이스피싱-가족-암호-정하기-예시-문구세대별-설정법교체-주기",
       "addedAt": "2026-11-29T07:23:09.958Z",
       "lastProposedAt": null,
       "metrics": {
