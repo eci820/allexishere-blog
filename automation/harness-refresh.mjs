@@ -54,15 +54,24 @@ const say = async (t) => { console.log(t); if (ME && !DRY) await sendMessage(ME,
 
 const summary = { reindexed: [], keptNoindex: [], reverted: [], failed: [] };
 let consecutiveCliFail = 0;
-await say(`📂🧪 noindex 글 하네스 보강 시작 — ${plan.length}편(한 편 약 10~15분). 통과한 글만 noindex 해제합니다.`);
+await say(`📂🧪 noindex 글 하네스 보강 시작 — 이번 ${Math.min(plan.length, Number(arg('--max')) || Infinity)}편 · 대기 ${plan.length}편(한 편 약 10~15분). 통과한 글만 noindex 해제합니다.`);
 
 // --until HH:MM (KST) — 이 시각이 지나면 다음 편을 시작하지 않는다. autopilot 첫 슬롯(07:40) 전에
 // 구독 사용량을 남겨 두기 위해(편당 claude 호출 최대 6회 — 2026-11-26 한도 소진 실측).
 const UNTIL = arg('--until');
+// --max N — 한 번 실행에 보강할 최대 편수(2026-11-30 사용자 지시: 토큰 사용량 절감 → 밤마다 1편).
+//   편당 claude 호출이 최대 6회라, 목록이 다시 차도 하룻밤 소모량이 이 상한을 넘지 않게 한다.
+const MAX = Number(arg('--max')) || Infinity;
+let started = 0;
 const kstHM = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(11, 16);
 for (const [i, item] of plan.entries()) {
   if (UNTIL && kstHM() >= UNTIL && kstHM() < '20:00') {
     await say(`⏰ ${UNTIL} 이후라 보강 배치를 멈춥니다(${i}/${plan.length} 처리) — 자동 발행 슬롯 사용량 보호. 남은 ${plan.length - i}편은 다음 실행에서.`);
+    summary.remaining = plan.slice(i).map((p) => p.slug);
+    break;
+  }
+  if (started >= MAX) {
+    console.log(`[harness-refresh] 이번 실행 상한 ${MAX}편 도달 — 남은 ${plan.length - i}편은 다음 실행에서`);
     summary.remaining = plan.slice(i).map((p) => p.slug);
     break;
   }
@@ -73,6 +82,7 @@ for (const [i, item] of plan.entries()) {
   const oldTitle = fmField(split(before).fm, 'title');
   console.log(`\n[${i + 1}/${plan.length}] ${item.slug} · ${oldTitle} · 검색어 "${item.keyword}"`);
   if (DRY) continue;
+  started++;
 
   const r = await refreshPublished(item.slug, cfg, null, { brief: BRIEF(item.keyword) + (item.brief ? '\n- ' + item.brief : ''), timeoutSeconds: 420 });
   if (!r.ok) {
