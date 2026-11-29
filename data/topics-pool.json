@@ -1,6 +1,6 @@
 {
   "_note": "주제 재고 DB(축2). status=pending|published|skipped|quarantined. quarantined(💰금융·🏠부동산)는 브리핑 후보·재고 카운트·보충 트리거에서 제외(데이터는 보존). lastProposedAt=제안 쿨다운(30일). metrics=네이버 지표·별점 24h 캐시. 발행 시 publish.mjs가 status=published+slug 기록.",
-  "updatedAt": "2026-11-28T22:44:52.119Z",
+  "updatedAt": "2026-11-29T07:34:58.168Z",
   "topics": [
     {
       "id": "tl3z5n9",
@@ -15915,6 +15915,215 @@
         "ratio": 0,
         "stars": 4,
         "ts": 1795838952778
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "tunenbx",
+      "keyword": "수도계량기 동파 방지",
+      "tier": "evergreen",
+      "series": "tax",
+      "angle": "무상 지원 대상과 관리 소홀로 인한 동파 시 비용 부담 기준을 구분 (원래 화제어: 수도계량기 동파 보온지원 신청) | 화제: 서울시가 복도식 아파트 등 30만 세대에 보온재를 무상 지원한다는 보도가 최근 나와 신청 대상 여부를 궁금해함 | 출처: 서울시 상수도사업본부 공지",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-11-29T07:23:09.958Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 610,
+        "doc": 58079,
+        "ratio": 0.011,
+        "stars": 4,
+        "ts": 1795936989956
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "teea8ds",
+      "keyword": "식당 노쇼 위약금 40% 기준",
+      "tier": "evergreen",
+      "series": "life",
+      "angle": "사전 고지 여부에 따라 20%와 40% 중 어느 기준이 적용되는지 판단 | 화제: 공정위가 예약부도 위약금 상한을 40%까지 올렸다는 소식에 연말 송년회 예약자들이 위약금 적용 조건을 궁금해함 | 출처: 공정거래위원회 소비자분쟁해결기준 개정안",
+      "status": "published",
+      "slug": "식당-노쇼-위약금-40-기준-일반음식점-구분사전고지예약금-환불까지",
+      "addedAt": "2026-11-29T07:23:09.958Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 723,
+        "ratio": 0.014,
+        "stars": 5,
+        "ts": 1795936989956
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "tgcbr5w",
+      "keyword": "기프티콘 유효기간 지나도 환불",
+      "tier": "evergreen",
+      "series": "life",
+      "angle": "금액대별 환불 비율(90%·95%·100%)과 무상 지급 쿠폰 제외 조건을 정리 | 화제: 유효기간이 지나도 5년 내 최대 100% 환불된다는 내용이 최근 화제가 되며 실제 환불 비율을 헷갈려함 | 출처: 공정거래위원회 신유형 상품권 표준약관",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-11-29T07:23:09.958Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 6332,
+        "ratio": 0.002,
+        "stars": 5,
+        "ts": 1795936989956
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "tma1eus",
+      "keyword": "특가항공권 무료수하물 함정",
+      "tier": "evergreen",
+      "series": "life",
+      "angle": "일반 운임과 특가 운임의 수하물 포함 여부를 예매 전 확인하는 법 | 화제: 저가항공사 특가 이벤트에서 무료 위탁수하물이 빠지는 경우가 늘어 겨울 여행객들이 추가요금 피해를 주의해야 함 | 출처: 국토교통부 항공운송사업자 운임약관 및 항공사 수하물 규정",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-11-29T07:23:09.958Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 513,
+        "ratio": 0.019,
+        "stars": 5,
+        "ts": 1795936989956
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "tu8eau9",
+      "keyword": "난방텐트 전기요금 실제효과",
+      "tier": "science",
+      "series": "life",
+      "angle": "텐트 자체는 전기를 쓰지 않고 내부 열원(전기장판 등)에 따라 요금이 달라지는 구조를 설명 | 화제: SBS·YTN 등에서 난방텐트로 체감온도 3도 상승·연료비 21% 절감이 보도되며 전기요금이 오르는지 궁금해함 | 출처: 한국전력공사 요금계산기, 제품 KC 인증 정보",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-11-29T07:23:09.958Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 1455,
+        "ratio": 0.007,
+        "stars": 5,
+        "ts": 1795936989956
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "tu1bssw",
+      "keyword": "겨울 타이어",
+      "tier": "science",
+      "series": "knowledge",
+      "angle": "기체 부피 변화 원리로 왜 추워지면 압력이 떨어지는지 설명하고 적정 보충량 기준을 제시 (원래 화제어: 겨울 타이어 공기압 빠지는 이유) | 화제: 기온이 10도 내려갈 때마다 공기압이 1~2psi씩 빠진다는 내용이 겨울철 차량 점검 콘텐츠에서 반복 언급됨 | 출처: 국토교통부·도로교통공단 겨울철 안전운전 안내, 타이어 제조사 권장압 표",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-11-29T07:23:09.958Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 810,
+        "doc": 589403,
+        "ratio": 0.001,
+        "stars": 2,
+        "ts": 1795936989956
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "tmvfk18",
+      "keyword": "크리스마스마켓 주차 예약할인",
+      "tier": "evergreen",
+      "series": "mobility",
+      "angle": "평일·주말 10분당 요금 차이와 일일 최대요금, 예약 시 받을 수 있는 할인을 정리 | 화제: 잠실 롯데타운 크리스마스마켓 사전예약 경쟁이 치열해지며 주차요금·할인조건을 묻는 글이 늘어남 | 출처: 롯데월드몰 주차장 공식 요금안내",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-11-29T07:23:09.958Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 12089,
+        "ratio": 0.001,
+        "stars": 4,
+        "ts": 1795936989956
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "txqm4lv",
+      "keyword": "결빙구간 감속 50% 규정",
+      "tier": "evergreen",
+      "series": "mobility",
+      "angle": "전국 공통 체인 의무기간은 없지만 결빙 시 법정 감속률과 통제구간 진입조건을 구분 | 화제: 도로살얼음 교통사고가 1년 새 60% 증가했다는 보도와 함께 체인 미착용 시 통행제한 여부를 궁금해함 | 출처: 도로교통법 제17조·제160조, 도로법 제76조",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-11-29T07:23:09.958Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 487,
+        "ratio": 0.021,
+        "stars": 5,
+        "ts": 1795936989956
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "tz42fxm",
+      "keyword": "해돋이 명소",
+      "tier": "evergreen",
+      "series": "travel",
+      "angle": "명소별 통제 시간대와 임시주차장 위치, 대체 접근 교통수단을 비교 (원래 화제어: 해돋이 명소 주차장 교통통제) | 화제: 연말연시 해돋이 명소마다 매년 교통통제·주차 혼잡이 반복되며 미리 확인할 방법을 찾는 수요가 커짐 | 출처: 해당 지자체·경찰서 교통통제 공지",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-11-29T07:23:09.958Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 9120,
+        "doc": 206316,
+        "ratio": 0.044,
+        "stars": 4,
+        "ts": 1795936989956
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "t41fow6",
+      "keyword": "번호이동 전환지원금 50만원",
+      "tier": "evergreen",
+      "series": "digital",
+      "angle": "공시지원금·추가지원금·전환지원금 중복 수령 조건과 알뜰폰 전환 시 유의점 | 화제: 단통법 폐지 후 전환지원금이 최대 50만원까지 늘었다는 소식에 번호이동 타이밍을 묻는 글이 많음 | 출처: 방송통신위원회/스마트초이스 단말기 지원금 조회",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-11-29T07:23:09.958Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 8237,
+        "ratio": 0.001,
+        "stars": 5,
+        "ts": 1795936989956
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "t6avkjz",
+      "keyword": "AI보이스피싱 가족암호 정하기",
+      "tier": "evergreen",
+      "series": "digital",
+      "angle": "의심 전화 대응 절차와 가족끼리 미리 정할 확인 문구를 구체적으로 제시 | 화제: AI 딥보이스로 가족 목소리를 복제해 납치·사고를 가장하는 수법이 늘며 예방용 가족암호 설정법이 화제가 됨 | 출처: 경찰청/금융감독원 보이스피싱 예방 가이드",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-11-29T07:23:09.958Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 1499,
+        "ratio": 0.007,
+        "stars": 5,
+        "ts": 1795936989956
       },
       "origin": "scout"
     }
