@@ -1,6 +1,6 @@
 {
   "_note": "주제 재고 DB(축2). status=pending|published|skipped|quarantined. quarantined(💰금융·🏠부동산)는 브리핑 후보·재고 카운트·보충 트리거에서 제외(데이터는 보존). lastProposedAt=제안 쿨다운(30일). metrics=네이버 지표·별점 24h 캐시. 발행 시 publish.mjs가 status=published+slug 기록.",
-  "updatedAt": "2026-11-29T22:48:40.604Z",
+  "updatedAt": "2026-11-30T05:47:53.254Z",
   "topics": [
     {
       "id": "tl3z5n9",
@@ -16000,8 +16000,8 @@
       "tier": "science",
       "series": "life",
       "angle": "텐트 자체는 전기를 쓰지 않고 내부 열원(전기장판 등)에 따라 요금이 달라지는 구조를 설명 | 화제: SBS·YTN 등에서 난방텐트로 체감온도 3도 상승·연료비 21% 절감이 보도되며 전기요금이 오르는지 궁금해함 | 출처: 한국전력공사 요금계산기, 제품 KC 인증 정보",
-      "status": "pending",
-      "slug": null,
+      "status": "published",
+      "slug": "난방텐트-전기요금-실제효과-있을까-온도-상승결로-주의사항",
       "addedAt": "2026-11-29T07:23:09.958Z",
       "lastProposedAt": null,
       "metrics": {
