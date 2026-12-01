@@ -1,6 +1,6 @@
 {
   "_note": "주제 재고 DB(축2). status=pending|published|skipped|quarantined. quarantined(💰금융·🏠부동산)는 브리핑 후보·재고 카운트·보충 트리거에서 제외(데이터는 보존). lastProposedAt=제안 쿨다운(30일). metrics=네이버 지표·별점 24h 캐시. 발행 시 publish.mjs가 status=published+slug 기록.",
-  "updatedAt": "2026-11-30T05:47:53.254Z",
+  "updatedAt": "2026-12-01T03:41:19.177Z",
   "topics": [
     {
       "id": "tl3z5n9",
@@ -16124,6 +16124,272 @@
         "ratio": 0.007,
         "stars": 5,
         "ts": 1795936989956
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "t5nx9gj",
+      "keyword": "군복무크레딧 신청방법",
+      "tier": "evergreen",
+      "series": "tax",
+      "angle": "이미 제대한 사람도 소급 적용되는지, 자동 반영인지 직접 신청해야 하는지 | 화제: 2026.1.1부터 국민연금 군복무 크레딧이 6개월에서 최대 12개월로 확대 시행되며 제도 문의 급증 | 출처: 국민연금공단",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-01T03:28:33.898Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 6761,
+        "ratio": 0.001,
+        "stars": 5,
+        "ts": 1796095713896
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "too62iy",
+      "keyword": "아동수당 만9세 확대",
+      "tier": "evergreen",
+      "series": "tax",
+      "angle": "몇년생까지 새로 대상이 되는지, 신청 없이 자동 지급되는지 지자체별 차이는 뭔지 | 화제: 2026년 아동수당 지급연령이 만8세에서 만9세로 상향되고 지자체 추가지원까지 붙어 수혜 대상 확인 수요 급증 | 출처: 보건복지부",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-01T03:28:33.898Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 30422,
+        "ratio": 0,
+        "stars": 4,
+        "ts": 1796095713896
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "t8h0ikm",
+      "keyword": "택배분실파손 보상기준",
+      "tier": "evergreen",
+      "series": "life",
+      "angle": "비싼 물건 보낼 때 가액을 왜 꼭 적어야 하는지, 신고기한 놓치면 정말 못 받는지 | 화제: 운송장 가액 미기재 시 최대 50만원까지만 배상된다는 사실과 14일 신고기한 함정이 연말 택배 성수기에 화제 | 출처: 공정거래위원회 택배표준약관, 한국소비자원",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-01T03:28:33.898Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 6844,
+        "ratio": 0.001,
+        "stars": 5,
+        "ts": 1796095713896
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "ttys5dj",
+      "keyword": "구독서비스 해지 통합관리",
+      "tier": "evergreen",
+      "series": "life",
+      "angle": "내가 쓰는 구독을 한눈에 확인하는 법, 해지 버튼을 숨겼을 때 신고하는 방법 | 화제: 구독자 58.4%가 해지 어려움을 겪는다는 조사 결과와 함께 9월 통합관리·12월 다크패턴 금지 입법이 추진되며 화제 | 출처: 공정거래위원회 생활밀착 서비스 개선방안",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-01T03:28:33.898Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 13427,
+        "ratio": 0.001,
+        "stars": 4,
+        "ts": 1796095713896
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "tr2t4u8",
+      "keyword": "해외직구 통관지연 이유",
+      "tier": "evergreen",
+      "series": "life",
+      "angle": "수취인정보 불일치가 진짜 지연 원인인지, 지금 묶인 물건을 조회·해결하는 법 | 화제: 블랙프라이데이 직후 통관 적체와 관세청 11.2~12.27 특별단속이 겹쳐 '내 직구 왜 안오나' 문의 급증 | 출처: 관세청",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-01T03:28:33.898Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 9217,
+        "ratio": 0.001,
+        "stars": 4,
+        "ts": 1796095713896
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "trtfx04",
+      "keyword": "무료 폐가전 수거",
+      "tier": "science",
+      "series": "life",
+      "angle": "우리집 가전·소형전자제품이 대상인지, 방문수거 신청하면 정말 비용이 안 드는지 (원래 화제어: 폐가전 무료배출 신청) | 화제: 2026.1.1부터 환경성보장제가 전품목으로 확대돼 보조배터리·이어폰까지 무료수거 대상이 된다는 소식 확산 | 출처: 환경부, 한국환경공단 자원순환통합징수",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-01T03:28:33.898Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 2640,
+        "doc": 133417,
+        "ratio": 0.02,
+        "stars": 4,
+        "ts": 1796095713896
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "t6uiofa",
+      "keyword": "창문 틈새 막이",
+      "tier": "science",
+      "series": "life",
+      "angle": "뽁뽁이를 유리에 붙이는 게 맞는지, 문풍지·풍지판 중 뭐가 더 효과적인지 (원래 화제어: 창문 틈새 바람막이 효과) | 화제: 겨울철 주택 열손실 40% 이상이 창틀 틈새에서 생긴다는 분석과 함께 뽁뽁이·문풍지 효과 비교 콘텐츠가 화제 | 출처: 산업통상자원부·한국에너지공단",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-01T03:28:33.898Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 19000,
+        "doc": 47831,
+        "ratio": 0.397,
+        "stars": 5,
+        "ts": 1796095713896
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "tleqvj7",
+      "keyword": "가습기 백색가루 원인",
+      "tier": "science",
+      "series": "knowledge",
+      "angle": "백색가루가 세균인지 아닌지, 정수기물과 수돗물 중 뭘 써야 맞는지 | 화제: '백색가루=세균'이라는 오해가 퍼져있지만 실제론 미네랄 침착이라는 설명이 겨울철 가습기 사용철 화제 | 출처: 서울시 아리수본부, 질병관리청",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-01T03:28:33.898Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 818,
+        "ratio": 0.012,
+        "stars": 4,
+        "ts": 1796095713896
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "tud54o8",
+      "keyword": "염화칼슘 제설제",
+      "tier": "science",
+      "series": "knowledge",
+      "angle": "소금은 왜 다시 얼 수 있는데 염화칼슘은 안 그런지, 차량 부식 우려는 사실인지 (원래 화제어: 염화칼슘 제설제 원리) | 화제: 겨울철 도로에 뿌리는 염화칼슘이 왜 소금보다 효과적인지 설명하는 과학 콘텐츠가 첫눈 시즌 화제 | 출처: 국립과학관, 한국도로공사 제설자료",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-01T03:28:33.898Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 1440,
+        "doc": 26649,
+        "ratio": 0.054,
+        "stars": 4,
+        "ts": 1796095713896
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "tdvocll",
+      "keyword": "자동차검사 과태료",
+      "tier": "evergreen",
+      "series": "mobility",
+      "angle": "내 차가 4년인지 5년인지 구분하는 법, 과태료 50% 감경을 받는 조건 (원래 화제어: 자동차검사 과태료 기준) | 화제: 신차 최초검사가 4년에서 5년으로 늘고 전기차 배터리 점검항목이 신설돼 '내 차 검사 언제' 혼란 확산 | 출처: 한국교통안전공단",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-01T03:28:33.898Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 7500,
+        "doc": 136833,
+        "ratio": 0.055,
+        "stars": 4,
+        "ts": 1796095713896
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "t9q90q6",
+      "keyword": "전기차 급속충전요금 인상",
+      "tier": "evergreen",
+      "series": "mobility",
+      "angle": "내 차 충전기가 몇 단계에 해당하는지, 완속 위주로 쓰면 얼마나 아끼는지 | 화제: 2026년 8월부터 공공충전요금이 5단계로 세분화돼 완속은 내리고 초급속은 13% 올라 전기차 커뮤니티에서 화제 | 출처: 산업통상자원부, 환경부",
+      "status": "published",
+      "slug": "전기차-급속충전요금-인상률시행일-완속요금과-월-부담액-차이",
+      "addedAt": "2026-12-01T03:28:33.898Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 10654,
+        "ratio": 0.001,
+        "stars": 5,
+        "ts": 1796095713896
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "tcl3cuu",
+      "keyword": "모바일운전면허증 휴대폰변경",
+      "tier": "evergreen",
+      "series": "digital",
+      "angle": "폰 바꿀 때 재방문 없이 되는 방식이 뭔지, 분실했을 때 즉시 정지시키는 법 | 화제: 폰을 바꾸면 모바일 운전면허증을 다시 발급받아야 하는데 IC태그와 QR 방식 차이를 몰라 헤매는 사례 다수 | 출처: 경찰청 mobileid.go.kr, 안전운전통합민원",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-01T03:28:33.898Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 25355,
+        "ratio": 0,
+        "stars": 4,
+        "ts": 1796095713896
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "t7zohnf",
+      "keyword": "큐싱 QR코드 사기 예방",
+      "tier": "evergreen",
+      "series": "digital",
+      "angle": "진짜 QR과 가짜 QR을 구분하는 법, 이미 찍었다면 지금 해야 할 조치 | 화제: 공공 QR코드 위에 가짜 스티커를 덧붙이는 큐싱 신고가 4월 45건에서 6월 166건으로 급증하며 겨울 주차장·킥보드 QR 주의보 확산 | 출처: 한국인터넷진흥원(KISA) 보호나라",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-01T03:28:33.898Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 1931,
+        "ratio": 0.005,
+        "stars": 5,
+        "ts": 1796095713896
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "t6b7z7o",
+      "keyword": "연말 숙박예약 취소위약금",
+      "tier": "evergreen",
+      "series": "travel",
+      "angle": "성수기 위약금 기준이 왜 연말에 적용되는지, 24시간 무료취소 조건을 챙기는 법 | 화제: \"12월 20일 이후 숙소 예약했다면 주의, 취소 시 최대 90% 날릴 수도\"라는 기사가 연말 여행 수요와 겹쳐 화제 | 출처: 공정거래위원회 소비자분쟁해결기준, 한국소비자원",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-01T03:28:33.898Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 1199,
+        "ratio": 0.008,
+        "stars": 5,
+        "ts": 1796095713896
       },
       "origin": "scout"
     }
