@@ -66,7 +66,7 @@ const releaseLock = () => { try { fs.unlinkSync(LOCK); } catch {} };
 
 // ── 주제 선택 ──
 async function pickTopic(cfg, state) {
-  const { loadPool, savePool, nicheAllows, liveDupe } = await import('./lib/topicsPool.mjs');
+  const { loadPool, savePool, nicheAllows, liveDupe, hardToVerify } = await import('./lib/topicsPool.mjs');
   const ap = cfg.autopilot;
   const pool = loadPool();
   const today = kstToday();
@@ -85,7 +85,9 @@ async function pickTopic(cfg, state) {
     !lastSeries.includes(t.series || t.tier)
   );
   const fresh = (t) => t.origin === 'scout' && now - Date.parse(t.addedAt) < 14 * DAY;
+  // 업체·장소별 비교·추천형은 맨 뒤(lib/topicsPool.mjs hardToVerify — 2026-12-01 폐기 4/4 실측).
   cand.sort((a, b) =>
+    (hardToVerify(a) - hardToVerify(b)) ||
     (fresh(b) - fresh(a)) ||
     ((b.metrics?.stars || 0) - (a.metrics?.stars || 0)) ||
     (Date.parse(a.addedAt || 0) - Date.parse(b.addedAt || 0))

@@ -25,6 +25,18 @@ export function nicheAllows(topic, config) {
   return allow.includes('*') || allow.includes(topic.series || '');
 }
 
+// 🔎 검증이 어려운 '업체·장소별 비교·추천형' 주제 — 자동 발행 순서에서 맨 뒤로 미룬다(삭제 아님).
+// 왜(2026-12-01 하네스 기록 분석): 리조트별·통신사별·명소별·장소 추천처럼 여러 민간 업체의 가격·규정을
+//   한 글에 모으는 각도는 공식 1차 출처가 없어 사실 지적이 남는다 → 4편 중 4편 폐기(나머지 30편 중 10편 통과).
+//   폐기된 시도도 토큰을 다 쓰므로, 먼저 고르지 않는 것이 가장 싼 절감이다.
+//   판정은 검색어 + 각도 앞부분(화제 설명 앞)만 본다 — 화제 설명에는 날짜·변경 표현이 흔해 오탐이 난다.
+//   (같은 분석에서 '개정·시행일' 같은 급변 주제는 통과율 25% vs 31%로 차이가 작아 거르지 않았다.)
+// ⚠️ 표본이 작다(n=4). 같은 기준으로 다시 집계해 효과가 없으면 되돌린다.
+const HARD_TO_VERIFY = /(?:리조트|항공사|명소|통신사|업체|브랜드|매장|카드사|은행|보험사|제품|모델|지점|가게|식당|호텔|숙소)(?:별|마다)|추천|(?<!우선)순위/
+export function hardToVerify(topic) {
+  return HARD_TO_VERIFY.test(`${topic?.keyword || ''} ${String(topic?.angle || '').split('|')[0]}`);
+}
+
 const DB = path.join(ROOT, 'data', 'topics-pool.json');
 const DAY = 24 * 3600 * 1000;
 const PROPOSE_COOLDOWN = 30 * DAY;
