@@ -1,6 +1,6 @@
 {
   "_note": "주제 재고 DB(축2). status=pending|published|skipped|quarantined. quarantined(💰금융·🏠부동산)는 브리핑 후보·재고 카운트·보충 트리거에서 제외(데이터는 보존). lastProposedAt=제안 쿨다운(30일). metrics=네이버 지표·별점 24h 캐시. 발행 시 publish.mjs가 status=published+slug 기록.",
-  "updatedAt": "2026-12-01T03:41:19.177Z",
+  "updatedAt": "2026-12-01T23:19:07.209Z",
   "topics": [
     {
       "id": "tl3z5n9",
@@ -16380,8 +16380,8 @@
       "tier": "evergreen",
       "series": "travel",
       "angle": "성수기 위약금 기준이 왜 연말에 적용되는지, 24시간 무료취소 조건을 챙기는 법 | 화제: \"12월 20일 이후 숙소 예약했다면 주의, 취소 시 최대 90% 날릴 수도\"라는 기사가 연말 여행 수요와 겹쳐 화제 | 출처: 공정거래위원회 소비자분쟁해결기준, 한국소비자원",
-      "status": "pending",
-      "slug": null,
+      "status": "published",
+      "slug": "연말-숙박예약-취소위약금-성수기-기준24시간-무료취소일방취소-배상",
       "addedAt": "2026-12-01T03:28:33.898Z",
       "lastProposedAt": null,
       "metrics": {
