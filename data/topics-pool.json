@@ -1,6 +1,6 @@
 {
   "_note": "주제 재고 DB(축2). status=pending|published|skipped|quarantined. quarantined(💰금융·🏠부동산)는 브리핑 후보·재고 카운트·보충 트리거에서 제외(데이터는 보존). lastProposedAt=제안 쿨다운(30일). metrics=네이버 지표·별점 24h 캐시. 발행 시 publish.mjs가 status=published+slug 기록.",
-  "updatedAt": "2026-12-01T23:19:07.209Z",
+  "updatedAt": "2026-12-02T05:11:51.638Z",
   "topics": [
     {
       "id": "tl3z5n9",
@@ -15829,8 +15829,8 @@
       "tier": "evergreen",
       "series": "tax",
       "angle": "기존 미대상자가 올해 처음 공제 받을 수 있는지 소득·한도 두 기준 체크 (원래 화제어: 월세 세액공제 소득기준 상향) | 화제: 공제 대상 총급여 기준이 7천만원에서 8천만원으로 올라 새로 대상 되는 사람 확인 글 화제 | 출처: 국세청 조세특례제한법 월세 세액공제 안내",
-      "status": "pending",
-      "slug": null,
+      "status": "published",
+      "slug": "월세-세액공제-대상-조건공제율한도신청-방법은",
       "addedAt": "2026-11-28T04:09:12.779Z",
       "lastProposedAt": null,
       "metrics": {
