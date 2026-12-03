@@ -1,6 +1,6 @@
 {
   "_note": "주제 재고 DB(축2). status=pending|published|skipped|quarantined. quarantined(💰금융·🏠부동산)는 브리핑 후보·재고 카운트·보충 트리거에서 제외(데이터는 보존). lastProposedAt=제안 쿨다운(30일). metrics=네이버 지표·별점 24h 캐시. 발행 시 publish.mjs가 status=published+slug 기록.",
-  "updatedAt": "2026-12-02T05:11:51.638Z",
+  "updatedAt": "2026-12-03T03:18:28.378Z",
   "topics": [
     {
       "id": "tl3z5n9",
@@ -16228,8 +16228,8 @@
       "tier": "science",
       "series": "life",
       "angle": "우리집 가전·소형전자제품이 대상인지, 방문수거 신청하면 정말 비용이 안 드는지 (원래 화제어: 폐가전 무료배출 신청) | 화제: 2026.1.1부터 환경성보장제가 전품목으로 확대돼 보조배터리·이어폰까지 무료수거 대상이 된다는 소식 확산 | 출처: 환경부, 한국환경공단 자원순환통합징수",
-      "status": "pending",
-      "slug": null,
+      "status": "published",
+      "slug": "무료-폐가전-수거-대상-품목소형가전-5개-조건신청-전화번호",
       "addedAt": "2026-12-01T03:28:33.898Z",
       "lastProposedAt": null,
       "metrics": {
