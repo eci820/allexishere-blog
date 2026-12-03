@@ -1,6 +1,6 @@
 {
   "_note": "주제 재고 DB(축2). status=pending|published|skipped|quarantined. quarantined(💰금융·🏠부동산)는 브리핑 후보·재고 카운트·보충 트리거에서 제외(데이터는 보존). lastProposedAt=제안 쿨다운(30일). metrics=네이버 지표·별점 24h 캐시. 발행 시 publish.mjs가 status=published+slug 기록.",
-  "updatedAt": "2026-12-03T07:40:57.974Z",
+  "updatedAt": "2026-12-03T23:06:43.497Z",
   "topics": [
     {
       "id": "tl3z5n9",
@@ -16152,8 +16152,8 @@
       "tier": "evergreen",
       "series": "tax",
       "angle": "몇년생까지 새로 대상이 되는지, 신청 없이 자동 지급되는지 지자체별 차이는 뭔지 | 화제: 2026년 아동수당 지급연령이 만8세에서 만9세로 상향되고 지자체 추가지원까지 붙어 수혜 대상 확인 수요 급증 | 출처: 보건복지부",
-      "status": "pending",
-      "slug": null,
+      "status": "published",
+      "slug": "아동수당-만9세-확대-연령지역별-지급액소급-대상-헷갈리는-점-정리",
       "addedAt": "2026-12-01T03:28:33.898Z",
       "lastProposedAt": null,
       "metrics": {
