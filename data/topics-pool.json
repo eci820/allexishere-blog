@@ -1,6 +1,6 @@
 {
   "_note": "주제 재고 DB(축2). status=pending|published|skipped|quarantined. quarantined(💰금융·🏠부동산)는 브리핑 후보·재고 카운트·보충 트리거에서 제외(데이터는 보존). lastProposedAt=제안 쿨다운(30일). metrics=네이버 지표·별점 24h 캐시. 발행 시 publish.mjs가 status=published+slug 기록.",
-  "updatedAt": "2026-12-04T03:29:59.418Z",
+  "updatedAt": "2026-12-04T22:50:45.521Z",
   "topics": [
     {
       "id": "tl3z5n9",
@@ -16570,8 +16570,8 @@
       "tier": "evergreen",
       "series": "mobility",
       "angle": "자동차용 워셔액의 어는점·메틸알코올 함량 안전기준과 겨울철 물 희석이 위험한 이유 | 화제: 물을 넣어도 되는지 묻는 커뮤니티 질문이 많고 불량 워셔액 안전기준 미달 사례가 적발됨 | 출처: 국가기술표준원·환경부 위해우려제품 안전기준",
-      "status": "pending",
-      "slug": null,
+      "status": "published",
+      "slug": "워셔액-어는점-기준-몇-도-겨울용-교체-시기와-혼용-주의점-2026",
       "addedAt": "2026-12-04T03:05:05.330Z",
       "lastProposedAt": null,
       "metrics": {
