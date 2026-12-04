@@ -1,6 +1,6 @@
 {
   "_note": "주제 재고 DB(축2). status=pending|published|skipped|quarantined. quarantined(💰금융·🏠부동산)는 브리핑 후보·재고 카운트·보충 트리거에서 제외(데이터는 보존). lastProposedAt=제안 쿨다운(30일). metrics=네이버 지표·별점 24h 캐시. 발행 시 publish.mjs가 status=published+slug 기록.",
-  "updatedAt": "2026-12-03T23:06:43.497Z",
+  "updatedAt": "2026-12-04T03:29:59.418Z",
   "topics": [
     {
       "id": "tl3z5n9",
@@ -16390,6 +16390,253 @@
         "ratio": 0.008,
         "stars": 5,
         "ts": 1796095713896
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "tfkyanl",
+      "keyword": "수영역 헬스장",
+      "tier": "evergreen",
+      "series": "tax",
+      "angle": "총급여 7천만원 이하 근로자가 헬스장·수영장 이용료를 문화비 소득공제로 환급받는 조건과 신청 절차 (원래 화제어: 헬스장 수영장 소득공제) | 화제: 문화비 소득공제 확대 후 헬스장 이용자가 85% 급증했지만 신청법을 모르는 사람이 많음 | 출처: 문화체육관광부·국세청 문화비 소득공제 안내",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-04T03:05:05.330Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 500,
+        "doc": 257129,
+        "ratio": 0.002,
+        "stars": 4,
+        "ts": 1796353505328
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "tiwqf2w",
+      "keyword": "에너지바우처 추가지원",
+      "tier": "evergreen",
+      "series": "tax",
+      "angle": "등유·LPG 사용가구가 받을 수 있는 14만7000원 추가지원 대상과 신청 마감 기준 | 화제: 12월31일 신청 마감을 앞두고 등유·LPG 가구 추가지원금을 모르는 경우가 많음 | 출처: 한국에너지공단 에너지바우처 사업",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-04T03:05:05.330Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 62960,
+        "ratio": 0,
+        "stars": 4,
+        "ts": 1796353505328
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "tgx4na2",
+      "keyword": "대학생 자녀 교육비공제",
+      "tier": "evergreen",
+      "series": "tax",
+      "angle": "자녀의 소득 유무와 무관하게 대학 등록금 교육비 세액공제를 받을 수 있는 변경 조건 | 화제: 2026년 귀속 연말정산부터 소득요건이 폐지돼 아르바이트하는 대학생 자녀도 공제 가능해짐 | 출처: 국세청 연말정산 간소화 서비스",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-04T03:05:05.330Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 60,
+        "doc": 31017,
+        "ratio": 0.002,
+        "stars": 4,
+        "ts": 1796353505328
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "tdp30qn",
+      "keyword": "절임배추 소비기한 구분법",
+      "tier": "evergreen",
+      "series": "life",
+      "angle": "절임배추를 비롯한 김장재료의 유통기한과 소비기한을 구분해 안전하게 보관하는 기준 | 화제: 김장철 절임배추 품질 불만이 급증하며 유통기한·소비기한 혼동으로 인한 피해가 화제 | 출처: 식품의약품안전처 소비기한 표시제",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-04T03:05:05.330Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 924,
+        "ratio": 0.011,
+        "stars": 5,
+        "ts": 1796353505328
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "txtped1",
+      "keyword": "문화누리카드 온라인사용처",
+      "tier": "evergreen",
+      "series": "life",
+      "angle": "문화누리카드 잔액 확인 방법과 기한 내 사용처별 소진 기준 (원래 화제어: 문화누리카드 사용기한) | 화제: 문화누리카드 사용기한이 12월31일로 종료 예정이라 잔액 소진법 검색이 늘어남 | 출처: 한국문화예술위원회 문화누리카드",
+      "status": "published",
+      "slug": "문화누리카드-온라인사용처-조회-방법결제-등록-절차2026년-사용기한",
+      "addedAt": "2026-12-04T03:05:05.330Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 7720,
+        "doc": 33785,
+        "ratio": 0.229,
+        "stars": 5,
+        "ts": 1796353505328
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "txnuo98",
+      "keyword": "패딩 세탁라벨",
+      "tier": "evergreen",
+      "series": "life",
+      "angle": "패딩 안쪽 라벨의 물세탁·드라이클리닝 기호를 구분해 보온성 손상 없이 세탁하는 기준 (원래 화제어: 패딩 세탁라벨 보는법) | 화제: 겨울 패딩 세탁 시기가 되며 드라이클리닝·물세탁 표시를 잘못 읽어 손상되는 사례가 화제 | 출처: 산업통상자원부·국가기술표준원 섬유제품 표시기준",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-04T03:05:05.330Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 105,
+        "doc": 43325,
+        "ratio": 0.002,
+        "stars": 4,
+        "ts": 1796353505328
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "trxmsax",
+      "keyword": "콘덴싱보일러 가스비절감",
+      "tier": "science",
+      "series": "life",
+      "angle": "콘덴싱보일러가 일반보일러 대비 열효율을 높여 가스비를 절감하는 원리와 실제 절감액 기준 | 화제: 난방철 콘덴싱보일러 교체 효과가 실제로 얼마인지 궁금해하는 사람이 많음 | 출처: 산업통상자원부·한국가스공사 보일러 에너지효율등급",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-04T03:05:05.330Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 49493,
+        "ratio": 0,
+        "stars": 4,
+        "ts": 1796353505328
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "temzagt",
+      "keyword": "계시별요금제 신청방법",
+      "tier": "science",
+      "series": "life",
+      "angle": "아파트 저압 세대가 계시별 선택요금을 신청할 수 있는 조건과 절차 | 화제: 낮엔 싸고 밤엔 비싸지는 계시별요금제 개편이 화제가 됐지만 아파트 신청법은 생소함 | 출처: 한국전력공사 전기요금제도 안내",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-04T03:05:05.330Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 3345,
+        "ratio": 0.003,
+        "stars": 5,
+        "ts": 1796353505328
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "tdox9pk",
+      "keyword": "핫팩 금방 식는 이유",
+      "tier": "science",
+      "series": "knowledge",
+      "angle": "철가루 산화 발열반응의 원리로 핫팩의 지속시간과 온도가 용량에 따라 달라지는 기준 | 화제: 핫팩이 금방 식는 이유와 용량별 지속시간 비교 콘텐츠가 겨울철마다 화제가 됨 | 출처: 국가기술표준원 핫팩 KC 안전기준",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-04T03:05:05.330Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 3165,
+        "ratio": 0.003,
+        "stars": 4,
+        "ts": 1796353505328
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "tyczx21",
+      "keyword": "워셔액 어는점 기준",
+      "tier": "evergreen",
+      "series": "mobility",
+      "angle": "자동차용 워셔액의 어는점·메틸알코올 함량 안전기준과 겨울철 물 희석이 위험한 이유 | 화제: 물을 넣어도 되는지 묻는 커뮤니티 질문이 많고 불량 워셔액 안전기준 미달 사례가 적발됨 | 출처: 국가기술표준원·환경부 위해우려제품 안전기준",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-04T03:05:05.330Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 1784,
+        "ratio": 0.006,
+        "stars": 5,
+        "ts": 1796353505328
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "twj9w2r",
+      "keyword": "인천공항 주차 사전예약",
+      "tier": "evergreen",
+      "series": "travel",
+      "angle": "공식 사전예약 시 할인율과 다자녀·저공해차 50% 감면을 받는 조건·신청 기한 | 화제: 연말 해외여행 성수기를 앞두고 인천공항 주차비 절약법 검색이 늘어남 | 출처: 인천국제공항공사 주차장 사전예약 시스템",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-04T03:05:05.330Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 107620,
+        "ratio": 0,
+        "stars": 4,
+        "ts": 1796353505328
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "tn6czi4",
+      "keyword": "통신사 최적요금제 고지",
+      "tier": "evergreen",
+      "series": "digital",
+      "angle": "통신사가 6개월 이용량을 분석해 더 싼 요금제를 안내하는 제도의 대상·주기·대응법 | 화제: 12월부터 이통3사가 최적요금제를 의무 고지하는 제도가 시작돼 문자 안내의 의미를 궁금해함 | 출처: 과학기술정보통신부·방송통신위원회 최적요금제 고지제도",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-04T03:05:05.330Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 6759,
+        "ratio": 0.001,
+        "stars": 5,
+        "ts": 1796353505328
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "tt6pl5u",
+      "keyword": "선불충전금 장기미사용 환급",
+      "tier": "evergreen",
+      "series": "digital",
+      "angle": "장기 미사용 선불충전금의 분류 기준과 간편 환급 절차를 확인하는 방법 | 화제: 네이버페이·카카오페이에 잠든 선불충전금 255억원 환급 안내가 강화되며 확인법이 화제 | 출처: 금융위원회·네이버페이·카카오페이 선불충전금 환급 정책",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-04T03:05:05.330Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 792,
+        "ratio": 0.013,
+        "stars": 5,
+        "ts": 1796353505328
       },
       "origin": "scout"
     }
