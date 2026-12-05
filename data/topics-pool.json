@@ -1,6 +1,6 @@
 {
   "_note": "주제 재고 DB(축2). status=pending|published|skipped|quarantined. quarantined(💰금융·🏠부동산)는 브리핑 후보·재고 카운트·보충 트리거에서 제외(데이터는 보존). lastProposedAt=제안 쿨다운(30일). metrics=네이버 지표·별점 24h 캐시. 발행 시 publish.mjs가 status=published+slug 기록.",
-  "updatedAt": "2026-12-04T22:50:45.521Z",
+  "updatedAt": "2026-12-05T01:18:37.591Z",
   "topics": [
     {
       "id": "tl3z5n9",
@@ -16608,8 +16608,8 @@
       "tier": "evergreen",
       "series": "digital",
       "angle": "통신사가 6개월 이용량을 분석해 더 싼 요금제를 안내하는 제도의 대상·주기·대응법 | 화제: 12월부터 이통3사가 최적요금제를 의무 고지하는 제도가 시작돼 문자 안내의 의미를 궁금해함 | 출처: 과학기술정보통신부·방송통신위원회 최적요금제 고지제도",
-      "status": "pending",
-      "slug": null,
+      "status": "published",
+      "slug": "통신사-최적요금제-고지-12월-시행-대상주기거부-방법은-2026",
       "addedAt": "2026-12-04T03:05:05.330Z",
       "lastProposedAt": null,
       "metrics": {
