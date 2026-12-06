@@ -43,7 +43,19 @@ export function saveState(s) {
   s.runs = (s.runs || []).slice(-400);
   fs.writeFileSync(FILE, JSON.stringify(s, null, 1));
 }
+// 요일별 목표(2026-12-06 사용자 지시: 12/7부터 월수금일 1편·화목토 2편, 토큰 절감).
+//   config.autopilot.weekdayPlan = { from: 'YYYY-MM-DD', perDay: { sun, mon, tue, wed, thu, fri, sat } }
+//   from 이전 날짜는 아래 targetPerDay/ramp 그대로. day 는 KST 날짜 문자열이라 UTC 로 읽어 요일을 구한다.
+const WD = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+export const weekdayOf = (day) => WD[new Date(day + 'T00:00:00Z').getUTCDay()];
+// 하루 시도 상한 — 목표 1편당 attemptsPerTarget(기본 3)회, maxAttemptsPerDay 를 넘지 않게.
+//   목표를 줄여도 상한이 그대로면 폐기가 많은 날 토큰이 거의 줄지 않는다.
+export function attemptCapFor(ap, perDay) {
+  return Math.min(ap.maxAttemptsPerDay || Infinity, perDay * (ap.attemptsPerTarget || 3));
+}
 export function perDayFor(ap, day = kstToday()) {
+  const wp = ap.weekdayPlan;
+  if (wp && wp.from && day >= wp.from && wp.perDay && wp.perDay[weekdayOf(day)] != null) return wp.perDay[weekdayOf(day)];
   const ramp = ap.ramp || [];
   let n = ramp.length ? ramp[0].perDay : ap.targetPerDay || 5; // 램프 시작 전엔 가장 낮은 단계
   for (const r of ramp) if (r.from <= day) n = r.perDay;
@@ -131,7 +143,7 @@ export async function runAutopilot() {
     const done = state.runs.filter((r) => r.day === today && r.result === 'published').length;
     const attempts = state.runs.filter((r) => r.day === today && !cliFail(r)).length;
     if (done >= perDay) return console.log(`[autopilot] 오늘 목표 달성 ${done}/${perDay}`);
-    if (attempts >= (ap.maxAttemptsPerDay || perDay * 3)) return console.log(`[autopilot] 오늘 시도 상한(${attempts}) — 구독 사용량 보호`);
+    if (attempts >= attemptCapFor(ap, perDay)) return console.log(`[autopilot] 오늘 시도 상한(${attempts}/${attemptCapFor(ap, perDay)}) — 구독 사용량 보호`);
 
     // 📈 성과 학습 — 교훈이 7일 넘게 묵었으면 다시 만든다(주 1회 CLI 1호출, 계약 §5).
     if (!DRY && attempt === 1) {
@@ -241,7 +253,7 @@ async function maybeDailySummary(ap, sendMessage) {
   const runs = s.runs.filter((r) => r.day === today);
   const pub = runs.filter((r) => r.result === 'published');
   const perDay = perDayFor(ap, today);
-  if (s.summarySent === today || DRY || !ME) return;
+  if (s.summarySent === today || DRY || !ME || perDay === 0) return;
   if (pub.length < perDay && hm < '22:00') return;
   const cnt = (k) => runs.filter((r) => r.result === k).length;
   await sendMessage(ME,

@@ -24,6 +24,18 @@ const NOW = process.argv.includes('--now') || DRY;
 const DAY = 24 * 3600 * 1000;
 
 const kstToday = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+// 격일 목표(2026-12-06 사용자 지시: 12/7부터 호주는 이틀에 1편, 토큰 절감).
+//   config.auAutopilot.everyOtherDay = { from: 'YYYY-MM-DD', perDay: 1 } → from 날부터 짝수째 날만 perDay, 홀수째 날은 0.
+//   from 이전은 perDay 그대로. 쉬는 날은 주제 선택·스카우트·요약 모두 건너뛴다(claude 호출 0회).
+export function auPerDayFor(ap, day = kstToday()) {
+  const eo = ap.everyOtherDay;
+  if (eo && eo.from && day >= eo.from) {
+    const diff = Math.round((Date.parse(day + 'T00:00:00Z') - Date.parse(eo.from + 'T00:00:00Z')) / 86400000);
+    return diff % 2 === 0 ? (eo.perDay ?? 1) : 0;
+  }
+  return ap.perDay || 5;
+}
+const auAttemptCap = (ap, perDay) => Math.min(ap.maxAttemptsPerDay || Infinity, perDay * (ap.attemptsPerTarget || 3));
 const kstHM = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(11, 16);
 export function loadState() { try { return JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch { return { paused: false, runs: [] }; } }
 export function saveState(s) { fs.mkdirSync(STATE, { recursive: true }); s.runs = (s.runs || []).slice(-400); fs.writeFileSync(FILE, JSON.stringify(s, null, 1)); }
@@ -90,11 +102,11 @@ export async function runAuAutopilot() {
       if (attempt > 1) { Object.assign(state, loadState()); touchLock(); }
       if (state.paused) return;
       const today = kstToday();
-      const perDay = ap.perDay || 5;
+      const perDay = auPerDayFor(ap, today);
       const done = state.runs.filter((r) => r.day === today && r.result === 'published').length;
       const attempts = state.runs.filter((r) => r.day === today && !cliFail(r)).length;
       if (done >= perDay) return console.log(`[au-autopilot] target met ${done}/${perDay}`);
-      if (attempts >= (ap.maxAttemptsPerDay || perDay * 3)) return console.log('[au-autopilot] daily attempt cap');
+      if (attempts >= auAttemptCap(ap, perDay)) return console.log(`[au-autopilot] daily attempt cap ${attempts}/${auAttemptCap(ap, perDay)}`);
 
       if (!DRY && attempt === 1) {
         try {
@@ -195,10 +207,11 @@ export async function runAuAutopilot() {
 async function dailySummary(ap, sendMessage) {
   const s = loadState(), today = kstToday();
   const runs = s.runs.filter((r) => r.day === today), pub = runs.filter((r) => r.result === 'published');
-  if (s.summarySent === today || DRY || !ME) return;
-  if (pub.length < (ap.perDay || 5) && kstHM() < (ap.summaryAfter || '19:30')) return;
+  const perDay = auPerDayFor(ap, today);
+  if (s.summarySent === today || DRY || !ME || perDay === 0) return;
+  if (pub.length < perDay && kstHM() < (ap.summaryAfter || '19:30')) return;
   const c = (k) => runs.filter((r) => r.result === k).length;
-  await sendMessage(ME, `🇦🇺🤖 AU 오늘 자동 발행 요약 (${today})\n✅ 발행 ${pub.length}/${ap.perDay || 5}\n` +
+  await sendMessage(ME, `🇦🇺🤖 AU 오늘 자동 발행 요약 (${today})\n✅ 발행 ${pub.length}/${perDay}\n` +
     pub.map((r, i) => `${i + 1}. ${r.title}\n   ${r.url || ''}`).join('\n') +
     `\n🗑 관문 불통과 폐기 ${c('discarded')} · ⏸ 출처 부족 보류 ${c('held')} · ❌ 실패 ${c('failed')}` +
     (s.lastScout === today && s.lastScoutNote ? `\n${s.lastScoutNote}` : '') + `\n\n멈추려면 /au autopause`);
