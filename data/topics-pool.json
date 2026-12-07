@@ -1,6 +1,6 @@
 {
   "_note": "주제 재고 DB(축2). status=pending|published|skipped|quarantined. quarantined(💰금융·🏠부동산)는 브리핑 후보·재고 카운트·보충 트리거에서 제외(데이터는 보존). lastProposedAt=제안 쿨다운(30일). metrics=네이버 지표·별점 24h 캐시. 발행 시 publish.mjs가 status=published+slug 기록.",
-  "updatedAt": "2026-12-06T05:16:24.467Z",
+  "updatedAt": "2026-12-07T03:07:09.413Z",
   "topics": [
     {
       "id": "tl3z5n9",
@@ -16551,8 +16551,8 @@
       "tier": "science",
       "series": "knowledge",
       "angle": "철가루 산화 발열반응의 원리로 핫팩의 지속시간과 온도가 용량에 따라 달라지는 기준 | 화제: 핫팩이 금방 식는 이유와 용량별 지속시간 비교 콘텐츠가 겨울철마다 화제가 됨 | 출처: 국가기술표준원 핫팩 KC 안전기준",
-      "status": "pending",
-      "slug": null,
+      "status": "published",
+      "slug": "핫팩-금방-식는-이유와-용량별-지속시간-차이-오래-쓰는-법-2026",
       "addedAt": "2026-12-04T03:05:05.330Z",
       "lastProposedAt": null,
       "metrics": {
