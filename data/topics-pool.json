@@ -1,6 +1,6 @@
 {
   "_note": "주제 재고 DB(축2). status=pending|published|skipped|quarantined. quarantined(💰금융·🏠부동산)는 브리핑 후보·재고 카운트·보충 트리거에서 제외(데이터는 보존). lastProposedAt=제안 쿨다운(30일). metrics=네이버 지표·별점 24h 캐시. 발행 시 publish.mjs가 status=published+slug 기록.",
-  "updatedAt": "2026-12-08T01:04:01.109Z",
+  "updatedAt": "2026-12-08T03:23:51.810Z",
   "topics": [
     {
       "id": "tl3z5n9",
@@ -16513,8 +16513,8 @@
       "tier": "science",
       "series": "life",
       "angle": "콘덴싱보일러가 일반보일러 대비 열효율을 높여 가스비를 절감하는 원리와 실제 절감액 기준 | 화제: 난방철 콘덴싱보일러 교체 효과가 실제로 얼마인지 궁금해하는 사람이 많음 | 출처: 산업통상자원부·한국가스공사 보일러 에너지효율등급",
-      "status": "pending",
-      "slug": null,
+      "status": "published",
+      "slug": "콘덴싱보일러-가스비-절감률교체비용-회수기간보조금-계산-2026",
       "addedAt": "2026-12-04T03:05:05.330Z",
       "lastProposedAt": null,
       "metrics": {
