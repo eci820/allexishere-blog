@@ -1,6 +1,6 @@
 {
   "_note": "주제 재고 DB(축2). status=pending|published|skipped|quarantined. quarantined(💰금융·🏠부동산)는 브리핑 후보·재고 카운트·보충 트리거에서 제외(데이터는 보존). lastProposedAt=제안 쿨다운(30일). metrics=네이버 지표·별점 24h 캐시. 발행 시 publish.mjs가 status=published+slug 기록.",
-  "updatedAt": "2026-12-07T03:07:09.413Z",
+  "updatedAt": "2026-12-08T01:04:01.109Z",
   "topics": [
     {
       "id": "tl3z5n9",
@@ -16589,8 +16589,8 @@
       "tier": "evergreen",
       "series": "travel",
       "angle": "공식 사전예약 시 할인율과 다자녀·저공해차 50% 감면을 받는 조건·신청 기한 | 화제: 연말 해외여행 성수기를 앞두고 인천공항 주차비 절약법 검색이 늘어남 | 출처: 인천국제공항공사 주차장 사전예약 시스템",
-      "status": "pending",
-      "slug": null,
+      "status": "published",
+      "slug": "인천공항-주차-사전예약-방법요금-할인T1T2-비교-2026",
       "addedAt": "2026-12-04T03:05:05.330Z",
       "lastProposedAt": null,
       "metrics": {
