@@ -57,10 +57,9 @@
   },
   "autopilot": {
     "enabled": true,
-    "targetPerDay": 2,
-    "_perDayNote": "2026-11-30 사용자 지시: 하루 총 3편 = 한국 2 + 호주 1 (토큰 사용량 절감). 이전 3(11-28), 4(11-27), 5(11-26).",
-    "weekdayPlan": { "from": "2026-12-07", "perDay": { "sun": 1, "mon": 1, "tue": 2, "wed": 1, "thu": 2, "fri": 1, "sat": 2 } },
-    "_weekdayPlanNote": "2026-12-06 사용자 지시(토큰 절감): 12/7부터 월·수·금·일 1편, 화·목·토 2편(주 10편). from 이전은 targetPerDay. 시도 상한 = 목표×attemptsPerTarget(최대 maxAttemptsPerDay).",
+    "targetPerDay": 1,
+    "_perDayNote": "2026-12-09 사용자 지시: 한국 매일 1편(호주는 격일 1편). 이전 요일별 1~2(12-07), 2(11-30), 3(11-28), 4(11-27), 5(11-26).",
+    "_weekdayPlanNote": "2026-12-06 지시(12/7~8 월수금일 1·화목토 2)는 2026-12-09 지시로 끝남 → 매일 1편(targetPerDay). weekdayPlan 키를 다시 넣으면 요일별 목표가 살아난다(autopilot.mjs perDayFor).",
     "attemptsPerTarget": 3,
     "ramp": [],
     "_rampNote": "2026-11-26 사용자 지시로 램프 해제 — 첫날부터 하루 5편. 이전 값: [{from:2026-11-26,perDay:2},{from:2026-12-03,perDay:3},{from:2026-12-10,perDay:5}]. 노출이 더 떨어지면 이 값으로 되돌리는 것을 먼저 검토.",
