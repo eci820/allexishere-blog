@@ -1,6 +1,6 @@
 {
   "_note": "주제 재고 DB(축2). status=pending|published|skipped|quarantined. quarantined(💰금융·🏠부동산)는 브리핑 후보·재고 카운트·보충 트리거에서 제외(데이터는 보존). lastProposedAt=제안 쿨다운(30일). metrics=네이버 지표·별점 24h 캐시. 발행 시 publish.mjs가 status=published+slug 기록.",
-  "updatedAt": "2026-12-08T03:23:51.810Z",
+  "updatedAt": "2026-12-09T23:05:10.174Z",
   "topics": [
     {
       "id": "tl3z5n9",
@@ -16637,6 +16637,215 @@
         "ratio": 0.013,
         "stars": 5,
         "ts": 1796353505328
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "twb9im1",
+      "keyword": "출산크레딧 상한폐지 신청",
+      "tier": "evergreen",
+      "series": "tax",
+      "angle": "상한폐지 적용 대상·시행시점과 자녀수별 추가 인정기간 계산법 | 화제: 국민연금법 개정으로 2026년 출산크레딧 50개월 상한이 폐지돼 다자녀 가구 연금액이 크게 늘어 검색이 급증 | 출처: 국민연금공단, 보건복지부(국민연금법 개정 공포 2026.10.20)",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-08T23:03:04.893Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 1849,
+        "ratio": 0.005,
+        "stars": 5,
+        "ts": 1796770984891
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "txv6ys4",
+      "keyword": "체육시설 이용료 소득공제",
+      "tier": "evergreen",
+      "series": "tax",
+      "angle": "공제 대상 시설 범위·한도·영수증 제출 방법을 기준으로 정리 | 화제: 2026년 연말정산에 헬스장·수영장 이용료가 새로 소득공제 대상에 포함됐다는 소식이 퍼지며 영수증 챙기기 열풍 | 출처: 국세청 연말정산 간소화서비스 안내",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-08T23:03:04.893Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 30,
+        "doc": 26230,
+        "ratio": 0.001,
+        "stars": 4,
+        "ts": 1796770984891
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "tx2v81r",
+      "keyword": "운전자보험 변호사선임비용",
+      "tier": "evergreen",
+      "series": "mobility",
+      "angle": "기존 가입자와 신규 가입자의 보장 차이를 가입시점 기준으로 비교 (원래 화제어: 운전자보험 변호사특약 자기부담) | 화제: 2026년 신규·갱신 가입분부터 변호사선임비 특약에 자기부담금 50%가 생겨 보장 축소 체감 글이 늘고 있음 | 출처: 금융감독원 보험상품 공시, 손해보험협회",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-08T23:03:04.893Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 690,
+        "doc": 163725,
+        "ratio": 0.004,
+        "stars": 5,
+        "ts": 1796770984891
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "tfjh8xy",
+      "keyword": "자동차보험 치료비 지급기준",
+      "tier": "evergreen",
+      "series": "mobility",
+      "angle": "적용 시점과 기존 기준 대비 달라지는 산정 방식을 기준으로 설명 | 화제: 2026년 10월 25일 이후 계약부터 자동차보험 치료비 보상 산정 기준이 달라져 사고 시 받는 금액 문의가 급증 | 출처: 금융감독원 자동차보험 표준약관 개정 고시",
+      "status": "published",
+      "slug": "2026년-개정-자동차보험-치료비-지급기준-8주룰과-경상중상환자-심사-차이",
+      "addedAt": "2026-12-08T23:03:04.893Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 119769,
+        "ratio": 0,
+        "stars": 5,
+        "ts": 1796770984891
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "tmthwq0",
+      "keyword": "겨울 와이퍼 세워두기 효과",
+      "tier": "evergreen",
+      "series": "mobility",
+      "angle": "고무날 보호와 암 스프링 변형 위험을 기준으로 상황별 정리 | 화제: 눈 예보마다 와이퍼를 세워야 하는지 말아야 하는지 의견이 엇갈리며 정비사도 입장을 바꿨다는 기사가 화제 | 출처: 도로교통공단 겨울철 안전운전 안내",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-08T23:03:04.893Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 3796,
+        "ratio": 0.003,
+        "stars": 5,
+        "ts": 1796770984891
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "tv99v49",
+      "keyword": "티빙 웨이브",
+      "tier": "evergreen",
+      "series": "life",
+      "angle": "요금 유지 종료 시점과 연간권·갱신 타이밍을 기준으로 정리 (원래 화제어: 티빙 웨이브 요금 동결 기한) | 화제: 공정위 시정명령에 따른 티빙·웨이브 요금 유지가 12월 31일 끝나 2027년 인상 전 결제 문의가 늘고 있음 | 출처: 공정거래위원회 기업결합 시정명령 문서",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-08T23:03:04.893Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 3650,
+        "doc": 211180,
+        "ratio": 0.017,
+        "stars": 4,
+        "ts": 1796770984891
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "t2duz07",
+      "keyword": "장기수선충당금 세입자 환급",
+      "tier": "evergreen",
+      "series": "life",
+      "angle": "반환 청구 권리의 법적 근거와 납부확인서 발급 절차를 기준으로 설명 | 화제: 이사철을 앞두고 세입자가 매달 낸 장기수선충당금을 집주인에게 돌려받을 수 있다는 사실을 모르는 경우가 많음 | 출처: 법제처 찾기쉬운 생활법령정보, 공동주택관리법",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-08T23:03:04.893Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 9017,
+        "ratio": 0.001,
+        "stars": 5,
+        "ts": 1796770984891
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "tp1ln4",
+      "keyword": "KFC 배달비",
+      "tier": "evergreen",
+      "series": "life",
+      "angle": "변경 전후 요금 구조와 무료배달 조건 소멸 시점을 기준으로 설명 (원래 화제어: KFC 배달비 부과 기준) | 화제: 12월 1일부터 KFC가 최소 주문액을 넘겨도 배달비 2000원을 부과한다는 소식에 소비자 불만 글이 확산 | 출처: KFC코리아 공식 앱·고객센터 공지",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-08T23:03:04.893Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 420,
+        "doc": 27679,
+        "ratio": 0.015,
+        "stars": 4,
+        "ts": 1796770984891
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "t50p3zg",
+      "keyword": "트리 전구",
+      "tier": "science",
+      "series": "life",
+      "angle": "직렬·병렬 연결 원리와 합선·화재 예방을 기준으로 설명 (원래 화제어: 트리 전구 하나 꺼지면 전체) | 화제: 크리스마스 트리 전구 하나만 나가도 줄 전체가 꺼지는 현상을 둘러싼 궁금증이 연말마다 재검색됨 | 출처: 한국전기안전공사 겨울철 전기안전 수칙",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-08T23:03:04.893Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 18650,
+        "doc": 263086,
+        "ratio": 0.071,
+        "stars": 4,
+        "ts": 1796770984891
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "ts2x5w",
+      "keyword": "비타민D 흡수율 높이는 법",
+      "tier": "science",
+      "series": "knowledge",
+      "angle": "지용성 영양제의 지방 섭취 동반 여부를 기준으로 흡수율 차이 설명 | 화제: 비타민D를 공복에 먹으면 흡수율이 최대 50% 낮아진다는 연구 결과가 건강 유튜브에서 화제 | 출처: 식품의약품안전처 건강기능식품 정보",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-08T23:03:04.893Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 10,
+        "doc": 116820,
+        "ratio": 0,
+        "stars": 4,
+        "ts": 1796770984891
+      },
+      "origin": "scout"
+    },
+    {
+      "id": "twn8aoq",
+      "keyword": "주민센터 사칭 보이스피싱",
+      "tier": "evergreen",
+      "series": "digital",
+      "angle": "사칭 수법 단계별 특징과 공식기관의 금전요구 여부를 기준으로 구별법 설명 | 화제: 주민센터·은행 직원을 번갈아 사칭하는 릴레이 보이스피싱으로 사흘 만에 1억원 피해가 발생해 금감원이 경보 발령 | 출처: 금융감독원 소비자경보",
+      "status": "pending",
+      "slug": null,
+      "addedAt": "2026-12-08T23:03:04.893Z",
+      "lastProposedAt": null,
+      "metrics": {
+        "vol": 120,
+        "doc": 15862,
+        "ratio": 0.008,
+        "stars": 4,
+        "ts": 1796770984891
       },
       "origin": "scout"
     }
