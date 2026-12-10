@@ -1,6 +1,6 @@
 {
   "_note": "주제 재고 DB(축2). status=pending|published|skipped|quarantined. quarantined(💰금융·🏠부동산)는 브리핑 후보·재고 카운트·보충 트리거에서 제외(데이터는 보존). lastProposedAt=제안 쿨다운(30일). metrics=네이버 지표·별점 24h 캐시. 발행 시 publish.mjs가 status=published+slug 기록.",
-  "updatedAt": "2026-12-09T23:05:10.174Z",
+  "updatedAt": "2026-12-10T23:03:57.926Z",
   "topics": [
     {
       "id": "tl3z5n9",
@@ -16665,8 +16665,8 @@
       "tier": "evergreen",
       "series": "tax",
       "angle": "공제 대상 시설 범위·한도·영수증 제출 방법을 기준으로 정리 | 화제: 2026년 연말정산에 헬스장·수영장 이용료가 새로 소득공제 대상에 포함됐다는 소식이 퍼지며 영수증 챙기기 열풍 | 출처: 국세청 연말정산 간소화서비스 안내",
-      "status": "pending",
-      "slug": null,
+      "status": "published",
+      "slug": "체육시설-이용료-소득공제-공제율한도-PT-강습비-묶이면-계산-달라진다",
       "addedAt": "2026-12-08T23:03:04.893Z",
       "lastProposedAt": null,
       "metrics": {
