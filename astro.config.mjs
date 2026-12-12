@@ -166,6 +166,11 @@ export default defineConfig({
           // 소문자 정규화는 NOINDEX_PATHS 와 맞추기 위한 '비교용'입니다. page 자체는
           // 바꾸지 않으므로 사이트맵에 실리는 주소는 원본 대소문자 그대로입니다.
           const p = decodeURIComponent(new URL(page).pathname).replace(/\/+$/, '').toLowerCase();
+          // 목록 페이지(/page/N)는 사이트맵에서 뺀다. 글 수가 늘고 줄 때마다 마지막 번호가
+          // 생겼다 사라져, 구글이 옛 사이트맵의 /page/N 을 크롤하면 404가 된다
+          // (2026-12-03 Search Console '사이트맵에 포함된 페이지 404' 알림의 유력 원인).
+          // 페이지 자체는 그대로 서빙되고 홈·글 하단 페이지네이션 링크로 계속 발견된다.
+          if (/^\/page\/\d+$/.test(p)) return false;
           return !NOINDEX_PATHS.has(p);
         } catch {
           return true;

@@ -14,6 +14,10 @@ export async function GET(context: APIContext) {
     title: SITE.title,
     description: SITE.description,
     site,
+    // 사이트는 trailingSlash:'never'(슬래시 없는 주소가 정본)인데 @astrojs/rss 기본값은 링크 끝에 '/'를
+    // 붙인다 → RSS(사이트맵으로도 제출됨)의 글 179개가 전부 308 리디렉션이었다(2026-12-12 실측).
+    // 사이트맵·canonical 과 같은 형태로 맞춘다.
+    trailingSlash: false,
     // noindex:true 글은 sitemap 과 동일하게 RSS 에서도 제외(색인·배포 신호 일관성).
     // 페이지 자체는 살아 있고 사이트 내부 링크로는 계속 접근됩니다.
     items: posts.filter((post) => !post.data.noindex).map((post) => ({
