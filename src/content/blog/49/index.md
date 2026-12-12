@@ -5,6 +5,7 @@ category: info
 cover: "./img.png"
 coverAlt: "만성 어깨 결림, 목 통증 자세 교정과 스트레칭의 힘"
 originalPath: "/entry/만성-어깨-결림-목-통증-자세-교정과-스트레칭의-힘"
+noindex: true
 ---
 
 혹시 지금 이 글을 보면서 어깨를 으쓱하고 계시지 않나요? 목을 이리저리 돌려보면서 "아, 또 뻐근하네" 하고 계시는 건 아닐까요?

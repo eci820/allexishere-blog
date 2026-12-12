@@ -5,6 +5,7 @@ category: info
 cover: "./img.jpg"
 coverAlt: "장 건강이 면역력의 시작! 유산균과 프리바이오틱스 섭취법"
 originalPath: "/entry/장-건강이-면역력의-시작-유산균과-프리바이오틱스-섭취법"
+noindex: true
 ---
 
 내 몸의 방패막 장을 튼튼하게 만드는 방법

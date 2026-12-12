@@ -5,6 +5,7 @@ category: info
 cover: "./img.jpg"
 coverAlt: "활기찬 노년을 위한 식단과 영양"
 originalPath: "/entry/활기찬-노년을-위한-식단과-영양"
+noindex: true
 ---
 
 ## 건강한 나이 듦을 위한 똑똑한 영양 관리

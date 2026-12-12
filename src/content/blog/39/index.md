@@ -5,6 +5,7 @@ category: info
 cover: "./img.jpg"
 coverAlt: "체중 관리를 위한 탄수화물 선택 가이드"
 originalPath: "/entry/체중-관리를-위한-탄수화물-선택-가이드"
+noindex: true
 ---
 
 ## 현명하게 탄수화물 섭취하는 방법

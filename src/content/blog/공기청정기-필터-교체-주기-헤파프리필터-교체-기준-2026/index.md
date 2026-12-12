@@ -5,6 +5,7 @@ pubDate: 2026-07-12T20:23:34+09:00
 category: info
 tags: ["공기청정기 필터 교체 주기", "헤파필터 교체", "프리필터 청소", "공기청정기 전기요금", "필터 교체 시기 확인"]
 draft: false
+noindex: true
 cohort: "2026-07-12_new_publish"
 ---
 

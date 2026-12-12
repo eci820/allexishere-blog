@@ -5,6 +5,7 @@ category: info
 cover: "./img.jpg"
 coverAlt: "수분·물 섭취 방법, 하루 수분 섭취량 정리"
 originalPath: "/entry/수분-섭취의-중요성-특히-중년이상은-더-중요"
+noindex: true
 ---
 
 ## 물, 언제 어떻게 마셔야 할까?
