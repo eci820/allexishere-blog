@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.allexishere.index-watch</string>
+  <key>ProgramArguments</key><array><string>/opt/homebrew/bin/node</string><string>/Users/jeonghunoh/Projects/allexishere/allexishere-blog/automation/index-watch.mjs</string></array>
+  <key>WorkingDirectory</key><string>/Users/jeonghunoh/Projects/allexishere/allexishere-blog</string>
+  <!-- 매주 월요일 10:00. 자동 발행 중지(2026-12-12) 동안 색인이 풀리는지만 본다(LLM 0회).
+       SEO 감시(09:00, URL 검사 ~17분)와 겹치지 않게 뒤에 둔다. -->
+  <key>StartCalendarInterval</key><array>
+    <dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>10</integer><key>Minute</key><integer>0</integer></dict>
+  </array>
+  <key>EnvironmentVariables</key><dict><key>PATH</key><string>/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin</string></dict>
+  <key>StandardOutPath</key><string>/Users/jeonghunoh/Projects/allexishere/allexishere-blog/automation/logs/index-watch.out.log</string>
+  <key>StandardErrorPath</key><string>/Users/jeonghunoh/Projects/allexishere/allexishere-blog/automation/logs/index-watch.err.log</string>
+</dict></plist>

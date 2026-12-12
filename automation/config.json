@@ -56,7 +56,8 @@
     "_note": "🧪 2026-11-25 신설(lib/harness.mjs). 생성 직후 ①코드 검사(AI 문체·출처 없는 수치·SEO 형태, LLM 0회) ②검증(편집장·팩트체커, CLI 1회, WebSearch) ③지적 있을 때만 수정(CLI 1회) ④재검사+안전장치(수정본이 구조를 깨거나 더 나빠지면 폐기). 글 1편당 CLI 호출이 1회→최대 3회로 는다(구독 포함, 시간 +3~6분). gate 는 autopilot 자동 발행 관문 — 통과 못 한 글은 버려지지 않고 사람 초안 카드로 간다. 되돌리기: enabled:false(예전 동작: 생성+분량 보강만)."
   },
   "autopilot": {
-    "enabled": true,
+    "enabled": false,
+    "_haltNote": "2026-12-12 사용자 지시: 색인될 때까지 자동 발행 중지(11/25 이후 자동 발행 38편이 전부 미색인·미크롤). launchd autopilot·au-autopilot·refresh-night 은 bootout+disable(plist·코드 보존). 다시 켜는 건 사람만 — 조건(2주 연속 신규 글 3편 이상 색인 + 주간 구글 노출 100회 초과)은 index-watch.mjs 가 월요일에 알려 줄 뿐 자동으로 켜지 않는다. 되돌리기: enabled:true + launchctl enable/bootstrap.",
     "targetPerDay": 1,
     "_perDayNote": "2026-12-09 사용자 지시: 한국 매일 1편(호주는 격일 1편). 이전 요일별 1~2(12-07), 2(11-30), 3(11-28), 4(11-27), 5(11-26).",
     "_weekdayPlanNote": "2026-12-06 지시(12/7~8 월수금일 1·화목토 2)는 2026-12-09 지시로 끝남 → 매일 1편(targetPerDay). weekdayPlan 키를 다시 넣으면 요일별 목표가 살아난다(autopilot.mjs perDayFor).",
@@ -73,7 +74,8 @@
     "_note": "🤖 2026-11-25 사용자 지시: '하루 5편, 사람 선택 없이 발행까지'. 흐름 = 주제 선택(lib/scout·재고) → generateOne(auto) → 하네스 관문(passesGate) 통과 시 publish(), 불통과 시 기존 초안 카드로(사람 검수). 🔴 5편을 한꺼번에 올리지 않는다 — slots 에 나눠 1편씩, jitter 로 시각을 흔든다. 🔴 ramp: 2026-07-18~19 이틀 34편 발행 직후 사이트 전체 노출이 0으로 꺼졌다(GSC 실측, 색인은 유지 = 사이트 단위 강등 의심). 같은 '급증' 신호를 다시 주지 않으려고 2→3→5편/일로 올린다. 바로 5편: ramp 를 [] 로. 멈춤: 텔레그램 /autopause (재개 /autoresume) 또는 enabled:false. YMYL(건강·금융·부동산)은 자동 발행하지 않는다(폴더 9 색인 거절 사고)."
   },
   "auAutopilot": {
-    "enabled": true,
+    "enabled": false,
+    "_haltNote": "2026-12-12 사용자 지시: 신규 발행만 중지(사이트·기존 글은 그대로). 위 autopilot._haltNote 참고.",
     "perDay": 1,
     "_perDayNote": "2026-11-30 사용자 지시: 호주 1편(총 3편 중, 토큰 절감). 이전 2(11-28), 3(11-27), 5.",
     "everyOtherDay": { "from": "2026-12-07", "perDay": 1 },

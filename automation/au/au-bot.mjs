@@ -177,11 +177,14 @@ export async function handleCommand(arg, chatId) {
     const ap = await import('./au-autopilot.mjs');
     const s = ap.loadState();
     if (q === 'autopause') { s.paused = true; ap.saveState(s); }
+    // 🔒 2026-12-12 색인 대기 중지: config 에서 꺼져 있으면 재개하지 않는다.
+    const auOn = JSON.parse(fs.readFileSync(new URL('../config.json', import.meta.url), 'utf8')).auAutopilot?.enabled;
+    if (q === 'autoresume' && !auOn) return sendMessage(chatId, '🔒 AU 자동 발행은 config 에서 꺼져 있습니다(색인 대기 중지, 2026-12-12). 텔레그램으로는 다시 켜지 않습니다.');
     if (q === 'autoresume') { s.paused = false; ap.saveState(s); }
     const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
     const runs = (s.runs || []).filter((r) => r.day === today);
     const c = (k) => runs.filter((r) => r.result === k).length;
-    return sendMessage(chatId, `🇦🇺🤖 AU 자동 발행: ${s.paused ? '⏸ 일시정지' : '▶️ 동작 중'}\n오늘 발행 ${c('published')} · 관문 폐기 ${c('discarded')} · 출처 부족 ${c('held')} · 실패 ${c('failed')}\n${s.paused ? '재개: /au autoresume' : '멈춤: /au autopause'}`);
+    return sendMessage(chatId, `🇦🇺🤖 AU 자동 발행: ${!auOn ? '꺼짐(config)' : s.paused ? '⏸ 일시정지' : '▶️ 동작 중'}\n오늘 발행 ${c('published')} · 관문 폐기 ${c('discarded')} · 출처 부족 ${c('held')} · 실패 ${c('failed')}\n${s.paused ? '재개: /au autoresume' : '멈춤: /au autopause'}`);
   }
   if (!q) {
     // 🔴 주 사용 흐름 = 클릭. 인자 없으면 브리핑 카드(주제 제안 + [✍️ Generate] 버튼)를 보낸다.

@@ -511,8 +511,10 @@ async function handleCommand(text) {
       const ap = await import('./autopilot.mjs');
       const s = ap.loadState();
       if (cmd === '/autopause') { s.paused = true; ap.saveState(s); }
-      if (cmd === '/autoresume') { s.paused = false; ap.saveState(s); }
       const cfgAp = loadConfig().autopilot || {};
+      // 🔒 2026-12-12 색인 대기 중지: config 에서 꺼져 있으면 텔레그램으로 재개하지 않는다(재개는 사람이 config·launchd 에서만).
+      if (cmd === '/autoresume' && !cfgAp.enabled) { await sendMessage(ME, '🔒 자동 발행은 config 에서 꺼져 있습니다(색인 대기 중지, 2026-12-12). 텔레그램으로는 다시 켜지 않습니다.'); break; }
+      if (cmd === '/autoresume') { s.paused = false; ap.saveState(s); }
       const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
       const runs = (s.runs || []).filter((r) => r.day === today);
       const cnt = (k) => runs.filter((r) => r.result === k).length;
