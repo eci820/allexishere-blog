@@ -1,6 +1,6 @@
 {
   "_note": "주제 재고 DB(축2). status=pending|published|skipped|quarantined. quarantined(💰금융·🏠부동산)는 브리핑 후보·재고 카운트·보충 트리거에서 제외(데이터는 보존). lastProposedAt=제안 쿨다운(30일). metrics=네이버 지표·별점 24h 캐시. 발행 시 publish.mjs가 status=published+slug 기록.",
-  "updatedAt": "2026-12-10T23:03:57.926Z",
+  "updatedAt": "2026-12-12T02:01:48.149Z",
   "topics": [
     {
       "id": "tl3z5n9",
@@ -16760,8 +16760,8 @@
       "tier": "evergreen",
       "series": "life",
       "angle": "반환 청구 권리의 법적 근거와 납부확인서 발급 절차를 기준으로 설명 | 화제: 이사철을 앞두고 세입자가 매달 낸 장기수선충당금을 집주인에게 돌려받을 수 있다는 사실을 모르는 경우가 많음 | 출처: 법제처 찾기쉬운 생활법령정보, 공동주택관리법",
-      "status": "pending",
-      "slug": null,
+      "status": "published",
+      "slug": "장기수선충당금-세입자-환급-조건절차오피스텔-차이는",
       "addedAt": "2026-12-08T23:03:04.893Z",
       "lastProposedAt": null,
       "metrics": {
