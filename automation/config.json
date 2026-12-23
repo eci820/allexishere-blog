@@ -1,4 +1,6 @@
 {
+  "telegramInstantAlerts": false,
+  "_telegramInstantAlertsNote": "2026-12-23 사용자 지시: 텔레그램 자동 알림은 토요일 주간 결산(weekly-digest.mjs) 하나만. false=봇 장애 알림을 텔레그램으로 보내지 않는다(logs/ALARM.log·macOS 알림은 그대로, 결산에 횟수 표시). 되돌리기: true + 봇 재시작.",
   "mode": "briefing",
   "engine": "claude-cli",
   "_engineNote": "claude-cli=구독 헤드리스(기본) / anthropic-api=API 직접. claude-cli 실패 시 API키 있으면 자동 폴백.",

@@ -21,6 +21,8 @@ import { sendMessage } from './lib/telegram.mjs';
 loadEnv();
 const CFG = loadConfig();
 const ME = process.env.TELEGRAM_CHAT_ID;
+// 2026-12-23 사용자 지시: 텔레그램은 주 1회 결산만. 장애는 ALARM.log·macOS 알림에 남기고 결산이 횟수를 센다.
+const TELL = CFG.telegramInstantAlerts !== false;
 const HB = path.join(AUTO_DIR, 'state', 'heartbeat.json');
 const ALERT = path.join(AUTO_DIR, 'state', 'watchdog-alerted.json');
 // 절전 때문에 재시작을 미룬 횟수. 무한 유예를 막는 상한이 필요해서 파일로 센다.
@@ -106,7 +108,7 @@ if (beatAge > CFG.watchdogStaleSeconds) {
   if (!alertedRecently('dead')) {
     const body = `하트비트 ${Math.round(beatAge)}초 전. ${restarted ? '재시작 시도함' : '재시작 실패'}`;
     alarm('🤖 봇 무응답', body); // 텔레그램이 될지 모르니 대체 경로에도 남긴다
-    try { await sendMessage(ME, `⚠️ 봇 무응답 (하트비트 ${Math.round(beatAge)}초 전).\n` + (restarted ? '→ 재시작을 시도했습니다.' : '→ 재시작 실패. 맥 상태를 확인하세요.')); } catch {}
+    if (TELL) try { await sendMessage(ME, `⚠️ 봇 무응답 (하트비트 ${Math.round(beatAge)}초 전).\n` + (restarted ? '→ 재시작을 시도했습니다.' : '→ 재시작 실패. 맥 상태를 확인하세요.')); } catch {}
     markAlerted('dead');
   }
 }
@@ -144,7 +146,7 @@ else if (pollAge !== null && pollAge > POLL_STALE_SECONDS) {
           (isAuth ? ' / BotFather에서 토큰 확인 후 automation/.env 교체 필요(재시작으로 안 고쳐짐)' : '')
       );
       // 텔레그램도 시도는 한다 — 네트워크 일시 장애였다면 이건 도착한다.
-      if (!isAuth) {
+      if (!isAuth && TELL) {
         try { await sendMessage(ME, `⚠️ 봇이 ${mins}분째 메시지를 받지 못하고 있습니다.\n사유: ${err}`); } catch {}
       }
       markAlerted('mute');

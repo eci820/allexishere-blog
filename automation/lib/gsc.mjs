@@ -156,13 +156,19 @@ export async function sitemaps(siteUrl, keyPath = KEY_PATH) {
 // 🔴 inspectionUrl 은 GSC 가 아는 주소와 정확히 같아야 한다. 폴더명으로 조립하면
 //    이관글(originalPath 가 다름)은 "알려지지 않은 URL"로 나온다 — 실제로 겪었다.
 const INSPECT_API = 'https://searchconsole.googleapis.com/v1/urlInspection/index:inspect';
+// 주간 결산은 SEO 감시·품질 검토·색인 점검을 한 프로세스에서 돌려 같은 글을 세 번 검사하게 된다(편당 ~7초).
+// 켜 두면 같은 URL 은 첫 결과를 다시 쓴다. 실패는 담지 않는다. 기본은 꺼짐.
+let inspectCache = null;
+export function enableInspectCache() { inspectCache = new Map(); }
+
 export async function inspectUrl(siteUrl, inspectionUrl, keyPath = KEY_PATH) {
+  if (inspectCache?.has(inspectionUrl)) return inspectCache.get(inspectionUrl);
   const data = await call(INSPECT_API, {
     method: 'POST',
     body: JSON.stringify({ inspectionUrl, siteUrl, languageCode: 'ko' }),
   }, keyPath);
   const r = data.inspectionResult?.indexStatusResult || {};
-  return {
+  const result = {
     url: inspectionUrl,
     verdict: r.verdict || 'UNKNOWN',            // PASS | NEUTRAL | FAIL
     coverageState: r.coverageState || '',        // "제출되고 색인이 생성되었습니다." 등
@@ -173,6 +179,8 @@ export async function inspectUrl(siteUrl, inspectionUrl, keyPath = KEY_PATH) {
     googleCanonical: r.googleCanonical || '',
     userCanonical: r.userCanonical || '',
   };
+  inspectCache?.set(inspectionUrl, result);
+  return result;
 }
 
 // 여러 URL 을 순차·소량 병렬로 검사. 분당 600회 한도를 넉넉히 밑돌게 조절한다.

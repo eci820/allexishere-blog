@@ -259,7 +259,8 @@ const prevRun = (h) => {
 };
 
 // ── 본체 ──────────────────────────────────────────────────────────────
-export async function runSeoWatch({ dry = false, quick = false } = {}) {
+// silent: 이력은 쌓되 텔레그램은 보내지 않는다(주간 결산용).
+export async function runSeoWatch({ dry = false, quick = false, silent = false } = {}) {
   const today = gsc.kstDaysAgo(0);
   const resolved = await gsc.resolveSiteUrl(SITE_DOMAIN);
   if (!resolved.siteUrl) throw Object.assign(new Error('GSC 속성을 찾지 못했습니다'), { kind: 'nosite' });
@@ -586,9 +587,13 @@ export async function runSeoWatch({ dry = false, quick = false } = {}) {
       passUrls: quick ? (prev?.passUrls || []) : inspected.filter((r) => r.verdict === 'PASS').map((r) => r.url),
       problems,
     });
-    await sendMessage(process.env.TELEGRAM_CHAT_ID, message);
+    if (!silent) await sendMessage(process.env.TELEGRAM_CHAT_ID, message);
   }
-  return { ok: true, message, problems: problems.length };
+  return {
+    ok: true, message, problems: problems.length, problemList: problems,
+    indexedCount, inspectedCount: inspected.length, prevIndexed,
+    inspectErrors: inspected.filter((r) => r.verdict === 'ERROR').length,
+  };
 }
 
 if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {

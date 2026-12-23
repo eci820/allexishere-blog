@@ -971,7 +971,8 @@ async function main() {
       // 실패 중에도 하트비트는 갱신한다 — 대신 lastPollOk 가 낡아가므로 워치독이 알아챈다.
       writeHeartbeat({ status: 'poll-failing', offset, lastPollOk, lastPollError, loopFails });
       // 연속 실패가 길어지면 침묵하지 않고 1회 알린다(복구 시 loopFails 리셋 → 재발 시 다시 알림).
-      if (loopFails === 20) {
+      // (2026-12-23~ config telegramInstantAlerts:false 면 보내지 않는다 — 워치독이 ALARM.log 에 남기고 주간 결산이 센다.)
+      if (loopFails === 20 && CFG.telegramInstantAlerts !== false) {
         try { await sendMessage(ME, `⚠️ 봇 폴링 연속 실패 ${loopFails}회: ${e?.message || e}\n네트워크·토큰을 확인하세요(봇은 계속 재시도 중).`); } catch {}
       }
       await new Promise((r) => setTimeout(r, 3000));

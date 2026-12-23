@@ -67,7 +67,7 @@ export async function checkCriticalSeo(SITE, { publishedCount, pagesWithImpressi
     snapshot.sitemapErrors = errors;
 
     if (errors > 0 && (prev?.critical?.sitemapErrors ?? 0) === 0) {
-      alerts.push(`🚨 사이트맵 오류 ${errors}건 발생 (어제 0건)`);
+      alerts.push(`🚨 사이트맵 오류 ${errors}건 발생 (직전 점검 0건)`);
     }
     const prevSubmitted = prev?.critical?.sitemapSubmitted;
     if (prevSubmitted && submitted < prevSubmitted * (1 - CRITICAL.sitemapDropPct)) {
@@ -174,7 +174,8 @@ function appendHistory(entry) {
 }
 
 // ── 본체 ──────────────────────────────────────────────────────────────
-export async function runAnalyst({ dry = false } = {}) {
+// silent: 이력은 쌓되 텔레그램은 보내지 않는다 — 주간 결산(weekly-digest.mjs)이 결과를 모아 한 번에 보낸다.
+export async function runAnalyst({ dry = false, silent = false } = {}) {
   // 속성 URL 은 추측하지 않고 API 에 묻는다.
   const resolved = await gsc.resolveSiteUrl(SITE_DOMAIN);
   if (!resolved.siteUrl) {
@@ -192,7 +193,7 @@ export async function runAnalyst({ dry = false } = {}) {
   const latest = dateRows.length ? dateRows[dateRows.length - 1].keys[0] : null;
   if (!latest) {
     const msg = '📊 성과 리포트\n\n⚠️ GSC 에 아직 데이터가 없습니다(신규 속성이거나 노출 0).';
-    if (!dry) await sendMessage(process.env.TELEGRAM_CHAT_ID, msg);
+    if (!dry && !silent) await sendMessage(process.env.TELEGRAM_CHAT_ID, msg);
     return { ok: true, empty: true, message: msg };
   }
   const lagDays = daysBetween(latest, gsc.kstDaysAgo(0));
@@ -352,9 +353,14 @@ export async function runAnalyst({ dry = false } = {}) {
       // 다음 실행이 '어제 대비 급변'을 판정할 기준선
       critical: { ...critical.snapshot, alerts: critical.alerts },
     });
-    await sendMessage(process.env.TELEGRAM_CHAT_ID, message);
+    if (!silent) await sendMessage(process.env.TELEGRAM_CHAT_ID, message);
   }
-  return { ok: true, message, days, site: SITE };
+  return {
+    ok: true, message, days, site: SITE,
+    start, end, lagDays, totals: curTotals, prevTotals, risers, fallers, wasted,
+    posts: cur.filter((r) => r.isPost).sort((a, b) => b.impressions - a.impressions),
+    alerts: critical.alerts,
+  };
 }
 
 // 직접 실행일 때만 동작(import 시엔 아무 일 없음)

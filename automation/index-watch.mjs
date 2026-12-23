@@ -17,6 +17,7 @@
 // 실행: node index-watch.mjs [--dry-run]   (--dry-run = 전송·이력 저장 없이 출력만)
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { loadEnv, AUTO_DIR } from './lib/env.mjs';
 import { sendMessage } from './lib/telegram.mjs';
 import * as gsc from './lib/gsc.mjs';
@@ -72,12 +73,18 @@ async function topExisting(site, exclude) {
     .map((r) => r.keys[0]);
 }
 
-async function week(site) {
-  const r = await gsc.totals(site.url, gsc.kstDaysAgo(9), gsc.kstDaysAgo(3));
-  return { impressions: r.impressions, clicks: r.clicks };
+// end 를 받으면 그날까지의 7일(결산이 성과 구간과 맞춘다). 기본은 GSC 지연 3일을 감안한 3~9일 전.
+const minusDays = (d, n) => new Date(new Date(d) - n * 86400000).toISOString().slice(0, 10);
+async function week(site, end = gsc.kstDaysAgo(3)) {
+  const [r, p] = await Promise.all([
+    gsc.totals(site.url, minusDays(end, 6), end),
+    gsc.totals(site.url, minusDays(end, 13), minusDays(end, 7)),
+  ]);
+  return { impressions: r.impressions, clicks: r.clicks, prevImpressions: p.impressions, prevClicks: p.clicks };
 }
 
-async function main() {
+// silent: 이력은 쌓되 텔레그램은 보내지 않는다(주간 결산용).
+export async function runIndexWatch({ dry = false, silent = false, end } = {}) {
   const day = gsc.kstDaysAgo(0);
   const out = { day, sites: {} };
   for (const s of SITES) {
@@ -95,7 +102,7 @@ async function main() {
       topIndexed: topRes.filter(isIndexed).length,
       topTally: tally(topRes),
       topDropped: topRes.filter((r) => !isIndexed(r)).map((r) => `${short(r.url)} (${label(r)})`),
-      week: await week(s),
+      week: await week(s, end),
       missing,
       errors: [...autoRes, ...topRes].filter((r) => r.verdict === 'ERROR').length,
     };
@@ -151,16 +158,23 @@ async function main() {
     `다시 켤 조건(한국+호주 합계): ${thisWeek.condMet ? '🟢 충족 — 한국 메시지 참고' : '미충족'}`,
   ].join('\n');
 
-  console.log(krMsg + '\n\n' + auMsg);
-  if (DRY) return console.log('\n[dry-run] 전송·저장 안 함');
+  const result = { ok: true, message: krMsg + '\n\n' + auMsg, sites: out.sites, thisWeek, prev, condLines };
+  if (dry) return result;
   hist.push(thisWeek);
   fs.writeFileSync(HIST, JSON.stringify(hist.slice(-52), null, 2));
-  await sendMessage(process.env.TELEGRAM_CHAT_ID, krMsg);
-  await sendMessage(process.env.TELEGRAM_CHAT_ID, auMsg);
+  if (!silent) {
+    await sendMessage(process.env.TELEGRAM_CHAT_ID, krMsg);
+    await sendMessage(process.env.TELEGRAM_CHAT_ID, auMsg);
+  }
+  return result;
 }
 
-main().catch(async (e) => {
-  console.error(e);
-  if (!DRY) { try { await sendMessage(process.env.TELEGRAM_CHAT_ID, `❌ 주간 색인 점검 실패: ${String(e.message).slice(0, 200)}`); } catch {} }
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  runIndexWatch({ dry: DRY })
+    .then((r) => { console.log(r.message); if (DRY) console.log('\n[dry-run] 전송·저장 안 함'); })
+    .catch(async (e) => {
+      console.error(e);
+      if (!DRY) { try { await sendMessage(process.env.TELEGRAM_CHAT_ID, `❌ 주간 색인 점검 실패: ${String(e.message).slice(0, 200)}`); } catch {} }
+      process.exit(1);
+    });
+}

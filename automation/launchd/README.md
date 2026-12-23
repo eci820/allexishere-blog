@@ -40,14 +40,20 @@ plist 에는 토큰·API 키가 **없다**(환경변수는 `PATH` 뿐). 비밀�
 
 ## 스케줄 표
 
-| Job | Label | 주기 |
-|---|---|---|
-| 성과 분석가 | `com.allexishere.analyst` | 매일 08:00 |
-| SEO 감시자 | `com.allexishere.seo` | 매주 월 09:00 |
-| 브리핑 | `com.allexishere.briefing` | 매일 10:00 |
-| 큐레이터 | `com.allexishere.curator` | 매주 월 10:30 |
-| 품질 검토 | `com.allexishere.quality` | 매주 목 09:00 |
-| 봇(폴링 데몬) | `com.allexishere.bot` | 상주(RunAtLoad+KeepAlive) |
-| 워치독 | `com.allexishere.watchdog` | 5분마다(StartInterval 300) |
+| Job | Label | 주기 | 상태(2026-12-23) |
+|---|---|---|---|
+| 주간 결산 | `com.allexishere.weekly-digest` | 매주 토 15:00 | 켜짐 — 유일한 정기 텔레그램 알림 |
+| 봇(폴링 데몬) | `com.allexishere.bot` | 상주(RunAtLoad+KeepAlive) | 켜짐 |
+| 워치독 | `com.allexishere.watchdog` | 5분마다(StartInterval 300) | 켜짐 |
+| 성과 분석가 | `com.allexishere.analyst` | 매일 08:00 | 꺼짐 — 결산에 통합 |
+| SEO 감시자 | `com.allexishere.seo` | 매주 월 09:00 | 꺼짐 — 결산에 통합 |
+| 색인 점검 | `com.allexishere.index-watch` | 매주 월 10:00 | 꺼짐 — 결산에 통합 |
+| 품질 검토 | `com.allexishere.quality` | 매주 목 09:00 | 꺼짐 — 결산에 통합 |
+| 자동 발행·밤 보강 | `autopilot` · `au-autopilot` · `refresh-night` | — | 꺼짐 — 색인 대기(2026-12-12) |
+| 큐레이터 | `com.allexishere.curator` | 매주 월 10:30 | 꺼짐 |
+| 브리핑 | `briefing` · `au-briefing` | 매일 10:00 · 11:00 | 꺼짐 |
+
+🔴 위 '활성화' 절차는 전부 등록한다. 꺼짐으로 적힌 작업까지 켜지 않도록 필요한 것만 골라 실행할 것.
+다시 켜기: `launchctl enable gui/$(id -u)/<Label>` 후 `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/<Label>.plist`
 
 > 사본 갱신: `~/Library/LaunchAgents/` 의 plist 를 바꾸면 이 디렉터리로도 다시 복사해 커밋한다.

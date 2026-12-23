@@ -310,7 +310,8 @@ function tierLookup() {
 }
 
 // ── 본체 ──────────────────────────────────────────────────────────────
-export async function runQualityReview({ dry = false, quick = false } = {}) {
+// silent: 이력은 쌓되 텔레그램 카드·버튼은 만들지 않는다(주간 결산용).
+export async function runQualityReview({ dry = false, quick = false, silent = false } = {}) {
   const today = gsc.kstDaysAgo(0);
   const resolved = await gsc.resolveSiteUrl(SITE_DOMAIN);
   if (!resolved.siteUrl) throw Object.assign(new Error('GSC 속성을 찾지 못했습니다'), { kind: 'nosite' });
@@ -531,7 +532,7 @@ export async function runQualityReview({ dry = false, quick = false } = {}) {
   const message = L.join('\n');
 
   // 버튼은 실제로 반영 가능한 대상이 있을 때만 — 누를 게 없는 버튼은 만들지 않는다.
-  if (!dry && actionable.length) {
+  if (!dry && !silent && actionable.length) {
     for (const d of actionable) {
       const gid = registerUpdate({ slug: d.slug, title: d.title, url: d.url });
       buttons.push([{ text: `🔧 ${d.title.slice(0, 12)} 갱신`, callback_data: 'upgen:' + gid }]);
@@ -553,9 +554,9 @@ export async function runQualityReview({ dry = false, quick = false } = {}) {
       allowBulk: gate.allowBulk,
       quick,
     });
-    await sendMessage(process.env.TELEGRAM_CHAT_ID, message, buttons.length ? inlineButtons(buttons) : undefined);
+    if (!silent) await sendMessage(process.env.TELEGRAM_CHAT_ID, message, buttons.length ? inlineButtons(buttons) : undefined);
   }
-  return { ok: true, message, cType: cTypeDiag, rejected, notCrawled, noClicks: clickDiag, gate, actionable };
+  return { ok: true, message, cType: cTypeDiag, rejected, prevRejected: prev?.cTypeCount ?? null, notCrawled, noClicks: clickDiag, gate, actionable };
 }
 
 if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
